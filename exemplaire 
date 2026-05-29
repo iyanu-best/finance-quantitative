@@ -1,0 +1,33 @@
+import yfinance as yf
+
+# 1. Téléchargement des données d'Apple
+print("Téléchargement des données...")
+data = yf.download("AAPL", start="2026-01-01")
+
+# ASTUCE MAC/PANDAS : On aplatit les colonnes pour enlever le double niveau (Price / Ticker)
+# Cela transforme ('Close', 'AAPL') en juste 'Close'
+data.columns = [col[0] for col in data.columns]
+
+# 2. Calcul mathématique de la moyenne glissante sur 5 jours
+data['Moyenne_5_Jours'] = data['Close'].rolling(window=5).mean()
+
+# 3. On initialise la colonne Signal à 0
+data['Signal'] = 0
+
+# 4. On applique la condition mathématique
+data.loc[data['Close'] > data['Moyenne_5_Jours'], 'Signal'] = 1
+
+# 5. On affiche le résultat pour voir les signaux (0 ou 1)
+print("\nAnalyse mathématique du marché :")
+print(data[['Close', 'Moyenne_5_Jours', 'Signal']].tail(10))
+
+
+import yfinance as yf
+
+# Télécharge les données d'Apple (ticker: AAPL)
+print("Téléchargement des données en cours...")
+data = yf.download("AAPL", start="2026-01-01")
+
+# Affiche les 5 premières lignes de ton tableau de données
+print("\nVoici les dernières bougies d'Apple :")
+print(data.head())
